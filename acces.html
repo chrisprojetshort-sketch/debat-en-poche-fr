@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace privé · Le débat en poche</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.login { max-width: 24rem; margin: clamp(2rem, 8vw, 5rem) auto; }
+.login h1 { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; color: var(--navy); margin-bottom: 1.5rem; }
+.field { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input, .field select, .field textarea {
+  font: 400 1rem/1.4 var(--sans); color: var(--ink); background: #fffdf8;
+  border: 1.5px solid var(--rule); border-radius: 4px; padding: .65rem .75rem; width: 100%;
+}
+.field textarea { min-height: 24rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--navy); }
+.field small { color: var(--ink-soft); font-size: .88rem; }
+button.btn { cursor: pointer; background: transparent; font-family: var(--sans); }
+button.btn.solid { background: var(--navy); color: var(--paper); }
+button.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.small { min-height: 2.3rem; padding: .35rem .9rem; font-size: .92rem; }
+.err { color: #a3241d; font-weight: 600; min-height: 1.5rem; margin: .5rem 0 0; }
+.app-top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; justify-content: space-between; padding: 1.5rem 0 1rem; }
+.app-top h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--navy); }
+.app-top p { margin: 0; color: var(--ink-soft); }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1.5px solid var(--card-back); margin-bottom: 1.5rem; }
+.tabs button { font: 600 1rem/1 var(--sans); color: var(--ink-soft); background: none; border: 0; border-bottom: 3px solid transparent; padding: .8rem .9rem; cursor: pointer; margin-bottom: -1.5px; }
+.tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+.warn { background: #fff3d6; border-left: 5px solid #e0a100; padding: .9rem 1.1rem; border-radius: 3px; margin: 0 0 1.5rem; }
+.warn p { margin: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin-bottom: 1.25rem; }
+.toolbar .field { margin: 0; min-width: 11rem; }
+.toolbar .count { margin-left: auto; color: var(--ink-soft); font-size: .95rem; }
+.contact { background: #fffdf8; border-radius: 4px; padding: 1.2rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 12px 26px -24px rgba(26,20,18,.6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 1rem 2rem; }
+.contact h3 { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--navy); line-height: 1.25; }
+.contact .who { font-weight: 600; margin: .25rem 0 .1rem; }
+.contact .role, .contact .note { color: var(--ink-soft); font-size: .95rem; margin: 0 0 .4rem; }
+.contact .links { font-size: .9rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: .8rem; font-weight: 600; background: var(--paper-deep); border-radius: 999px; padding: .15rem .7rem; margin-bottom: .5rem; }
+.contact .do { display: grid; gap: .6rem; align-content: start; }
+.contact .do .field { margin: 0; }
+.contact .row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.state-sent { border-left: 5px solid #3f8f5a; }
+.state-reply { border-left: 5px solid var(--blue); }
+.state-stop { opacity: .6; }
+.inline-msg { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+.inline-msg strong { color: #8a5a00; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.preview { background: #fffdf8; border-radius: 4px; padding: 1.3rem 1.4rem; white-space: pre-wrap; font-size: .98rem; box-shadow: 0 12px 26px -24px rgba(26,20,18,.6); }
+.preview b { display: block; margin-bottom: .8rem; }
+.vars { font-size: .9rem; color: var(--ink-soft); }
+.vars code { background: var(--paper-deep); padding: .05rem .35rem; border-radius: 3px; }
+.addform { background: var(--paper-deep); border-radius: 4px; padding: 1.2rem 1.3rem; margin-top: 2rem; }
+.addform h3 { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--navy); margin-bottom: 1rem; }
+.addform .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+@media (max-width: 760px) { .contact, .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Le débat <i>en poche</i></a>
+  </div>
+</header>
+
+<main class="wrap" id="root" style="padding-bottom:4rem">
+  <form class="login" id="login" autocomplete="on">
+    <h1>Espace privé</h1>
+    <div class="field">
+      <label for="user">Identifiant</label>
+      <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <div class="field">
+      <label for="pass">Mot de passe</label>
+      <input id="pass" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn solid" type="submit" id="go">Se connecter</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    location.replace('https://' + location.host + location.pathname);
+    return;
+  }
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  var root = document.getElementById('root');
+  var STORE = 'dep-auteurs-v1';
+  var SESSION = 'dep-auteurs-session';
+  var CATS = ['Presse locale : Brabant wallon', 'Presse locale : Namur', 'Presse locale : Bruxelles', 'Presse belge', 'Vérification des faits', 'Politique France', 'Lettres politiques', 'Presse régionale française', 'Radio et télévision', 'Autre'];
+  var ETATS = { todo: 'À contacter', sent: 'Envoyé', reply: 'A répondu', stop: 'Ne pas relancer' };
+  var MAILTO_MAX = 1900;
+
+  function b64d(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function b64e(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function frDate(d) { if (!d) return ''; var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+  async function derive(pw, salt, iter) {
+    var base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }
+  async function unlock(vault, user, pw) {
+    var u = vault.users[user];
+    if (!u) { await derive(pw, new Uint8Array(16), vault.iter); throw new Error('refus'); }
+    var kek = await derive(pw, b64d(u.salt), vault.iter);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(u.iv) }, kek, b64d(u.key));
+  }
+  async function openData(vault, raw) {
+    var k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(vault.data.iv) }, k, b64d(vault.data.ct));
+    return JSON.parse(dec.decode(pt));
+  }
+  async function getVault() {
+    var r = await fetch('/coffre.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('coffre');
+    return r.json();
+  }
+
+  var state = { user: '', base: null, local: null, tab: 'contacts', filtreCat: '', filtreEtat: '', q: '', pending: {} };
+
+  function loadLocal() {
+    try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(STORE, JSON.stringify(state.local)); } catch (e) { /* stockage indisponible : on continue en mémoire */ }
+  }
+  function reglages() { return Object.assign({}, state.base.reglages, state.local.reglages || {}); }
+  function modele() { return Object.assign({}, state.base.email, state.local.email || {}); }
+  function contacts() {
+    var mails = state.local.mails || {};
+    return state.base.contacts.concat(state.local.ajouts || []).map(function (c) {
+      var o = Object.assign({}, c);
+      if (mails[c.id] != null) o.email = mails[c.id];
+      o.suivi = (state.local.suivi || {})[c.id] || { etat: 'todo' };
+      return o;
+    });
+  }
+  function fill(text, c) {
+    var r = reglages();
+    var out = text
+      .replace(/\{prenom\}/g, c.prenom || '')
+      .replace(/\{nom\}/g, c.nom || '')
+      .replace(/\{media\}/g, c.media || '')
+      .replace(/\{lien_lecture\}/g, r.lienLecture || '')
+      .replace(/\{code\}/g, r.code || '')
+      .replace(/\{lien_amazon\}/g, r.lienAmazon || '')
+      .replace(/\{signature\}/g, r.signature || '');
+    return out.replace(/Bonjour\s+,/g, 'Bonjour,');
+  }
+  function message(c) { var m = modele(); return { objet: fill(m.objet, c), corps: fill(m.corps, c) }; }
+  function mailto(c) {
+    var m = message(c);
+    var full = 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent(m.objet) + '&body=' + encodeURIComponent(m.corps);
+    if (full.length <= MAILTO_MAX) return { href: full, court: false };
+    return { href: 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent(m.objet), court: true };
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return Promise.reject();
+  }
+  function setSuivi(id, patch) {
+    state.local.suivi = state.local.suivi || {};
+    state.local.suivi[id] = Object.assign({ etat: 'todo' }, state.local.suivi[id], patch, { par: state.user });
+    saveLocal();
+  }
+
+  function viewContacts() {
+    var list = contacts();
+    var q = state.q.toLowerCase();
+    var shown = list.filter(function (c) {
+      if (state.filtreCat && c.categorie !== state.filtreCat) return false;
+      if (state.filtreEtat && c.suivi.etat !== state.filtreEtat) return false;
+      if (q && (c.media + ' ' + c.prenom + ' ' + c.nom + ' ' + c.role).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var sent = list.filter(function (c) { return c.suivi.etat === 'sent' || c.suivi.etat === 'reply'; }).length;
+    var cats = CATS.filter(function (k) { return list.some(function (c) { return c.categorie === k; }); });
+    var h = '';
+    h += '<div class="toolbar">';
+    h += '<div class="field"><label for="f-cat">Catégorie</label><select id="f-cat"><option value="">Toutes</option>' + cats.map(function (k) { return '<option' + (k === state.filtreCat ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="field"><label for="f-etat">Suivi</label><select id="f-etat"><option value="">Tous</option>' + Object.keys(ETATS).map(function (k) { return '<option value="' + k + '"' + (k === state.filtreEtat ? ' selected' : '') + '>' + ETATS[k] + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="field"><label for="f-q">Rechercher</label><input id="f-q" value="' + esc(state.q) + '" placeholder="Média ou nom"></div>';
+    h += '<p class="count">' + list.length + ' contacts, ' + sent + ' déjà contactés</p>';
+    h += '</div>';
+    if (!shown.length) h += '<p>Aucun contact ne correspond à ces filtres.</p>';
+    shown.forEach(function (c) {
+      var who = [c.prenom, c.nom].filter(Boolean).join(' ');
+      var cls = c.suivi.etat === 'sent' ? ' state-sent' : c.suivi.etat === 'reply' ? ' state-reply' : c.suivi.etat === 'stop' ? ' state-stop' : '';
+      var p = state.pending[c.id];
+      h += '<article class="contact' + cls + '" data-id="' + esc(c.id) + '">';
+      h += '<div><span class="tag">' + esc(c.categorie) + '</span><h3>' + esc(c.media) + '</h3>';
+      if (who) h += '<p class="who">' + esc(who) + '</p>';
+      h += '<p class="role">' + esc(c.role) + '</p>';
+      if (c.note) h += '<p class="note">' + esc(c.note) + '</p>';
+      h += '<p class="links">';
+      if (c.page) h += '<a href="' + esc(c.page) + '" target="_blank" rel="noopener">Formulaire ou page de contact</a>';
+      (c.liens || []).forEach(function (l) { h += '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; });
+      if (c.source) h += '<a href="' + esc(c.source) + '" target="_blank" rel="noopener">Source</a>';
+      if (c.local) h += '<a href="#" data-act="suppr">Supprimer</a>';
+      h += '</p></div>';
+      h += '<div class="do">';
+      h += '<div class="field"><label for="m-' + esc(c.id) + '">Adresse email</label><input id="m-' + esc(c.id) + '" type="email" data-act="mail" value="' + esc(c.email) + '" placeholder="À compléter"></div>';
+      h += '<div class="row"><button class="btn solid small" data-act="prep"' + (c.email ? '' : ' disabled') + '>Préparer l’email</button>' + (c.page ? '<button class="btn small" data-act="form">Ouvrir le formulaire</button>' : '') + '<button class="btn small" data-act="copier">Copier le texte</button></div>';
+      if (p === 'avert') h += '<p class="inline-msg"><strong>Le lien de lecture et le code d’accès sont encore des exemples.</strong> Vérifiez-les dans Réglages, ou <a href="#" data-act="force">préparez l’email quand même</a>.</p>';
+      if (p === 'ouvert') h += '<p class="inline-msg">Votre messagerie s’ouvre avec l’email prêt. Une fois envoyé : <a href="#" data-act="envoye">marquer comme envoyé</a>.</p>';
+      if (p === 'ouvert-court') h += '<p class="inline-msg">Le texte est trop long pour votre messagerie : il est copié, collez-le dans l’email qui s’ouvre. Ensuite : <a href="#" data-act="envoye">marquer comme envoyé</a>.</p>';
+      if (p === 'copie') h += '<p class="inline-msg">Objet et texte copiés.</p>';
+      if (p === 'avert-form') h += '<p class="inline-msg"><strong>Le lien de lecture et le code d’accès sont encore des exemples.</strong> Vérifiez-les dans Réglages, ou <a href="#" data-act="forceform">ouvrez le formulaire quand même</a>.</p>';
+      if (p === 'form') h += '<p class="inline-msg">Le texte est copié et le formulaire s’ouvre dans un nouvel onglet : collez-y le message. Ensuite : <a href="#" data-act="envoye">marquer comme envoyé</a>.</p>';
+      h += '<div class="field"><label for="s-' + esc(c.id) + '">Suivi' + (c.suivi.date ? ' (' + frDate(c.suivi.date) + (c.suivi.par ? ', ' + esc(c.suivi.par) : '') + ')' : '') + '</label><select id="s-' + esc(c.id) + '" data-act="etat">' + Object.keys(ETATS).map(function (k) { return '<option value="' + k + '"' + (k === c.suivi.etat ? ' selected' : '') + '>' + ETATS[k] + '</option>'; }).join('') + '</select></div>';
+      h += '</div></article>';
+    });
+    h += '<form class="addform" id="add"><h3>Ajouter un contact</h3><div class="cols">';
+    h += '<div class="field"><label for="a-media">Média</label><input id="a-media" required></div>';
+    h += '<div class="field"><label for="a-prenom">Prénom</label><input id="a-prenom"></div>';
+    h += '<div class="field"><label for="a-nom">Nom</label><input id="a-nom"></div>';
+    h += '<div class="field"><label for="a-role">Fonction</label><input id="a-role"></div>';
+    h += '<div class="field"><label for="a-email">Adresse email</label><input id="a-email" type="email"></div>';
+    h += '<div class="field"><label for="a-cat">Catégorie</label><select id="a-cat">' + CATS.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div>';
+    h += '</div><div class="row" style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn solid small" type="submit">Ajouter</button><button class="btn small" type="button" id="csv">Exporter la liste (CSV)</button><button class="btn small" type="button" id="exp">Exporter mon suivi</button><label class="btn small" style="cursor:pointer">Importer un suivi<input type="file" id="imp" accept="application/json" hidden></label></div></form>';
+    return h;
+  }
+
+  function viewEmail() {
+    var m = modele();
+    var c = contacts()[0] || { prenom: 'Prénom', nom: 'Nom', media: 'Média' };
+    var ex = message(c);
+    var h = '<div class="grid2"><div>';
+    h += '<div class="field"><label for="e-objet">Objet</label><input id="e-objet" value="' + esc(m.objet) + '"></div>';
+    h += '<div class="field"><label for="e-corps">Texte</label><textarea id="e-corps">' + esc(m.corps) + '</textarea></div>';
+    h += '<p class="vars">Champs remplis automatiquement : <code>{prenom}</code> <code>{nom}</code> <code>{media}</code> <code>{lien_lecture}</code> <code>{code}</code> <code>{lien_amazon}</code> <code>{signature}</code></p>';
+    h += '<div class="row" style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn solid small" id="e-save">Enregistrer</button><button class="btn small" id="e-reset">Revenir au texte d’origine</button></div><p class="inline-msg" id="e-msg"></p>';
+    h += '</div><div><p class="vars">Aperçu pour ' + esc(c.media) + '</p><div class="preview"><b>' + esc(ex.objet) + '</b>' + esc(ex.corps) + '</div></div></div>';
+    return h;
+  }
+
+  function viewReglages() {
+    var r = reglages();
+    var h = '<div style="max-width:38rem">';
+    h += '<div class="field"><label for="r-lecture">Lien de lecture offert aux journalistes</label><input id="r-lecture" value="' + esc(r.lienLecture) + '"></div>';
+    h += '<div class="field"><label for="r-code">Code d’accès</label><input id="r-code" value="' + esc(r.code) + '"></div>';
+    h += '<div class="field"><label for="r-amazon">Lien Amazon</label><input id="r-amazon" value="' + esc(r.lienAmazon) + '"></div>';
+    h += '<div class="field"><label for="r-sign">Signature</label><input id="r-sign" value="' + esc(r.signature) + '"></div>';
+    h += '<p><label><input type="checkbox" id="r-ok"' + (r.confirme ? ' checked' : '') + '> Le lien de lecture, le code et le lien Amazon sont définitifs</label></p>';
+    h += '<button class="btn solid small" id="r-save">Enregistrer</button><p class="inline-msg" id="r-msg"></p>';
+    h += '<p class="vars" style="margin-top:2rem">Les réglages, les adresses ajoutées et le suivi sont enregistrés dans ce navigateur. Pour les partager entre vous, utilisez « Exporter mon suivi » puis « Importer un suivi » dans l’onglet Contacts.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function render() {
+    var r = reglages();
+    var h = '<div class="app-top"><div><h1>Espace privé</h1><p>Connecté : ' + esc(state.user) + '</p></div><button class="btn small" id="out">Se déconnecter</button></div>';
+    if (!r.confirme) h += '<div class="warn"><p><strong>Avant d’envoyer :</strong> le lien de lecture, le code d’accès et le lien Amazon sont encore des exemples. Remplacez-les dans Réglages.</p></div>';
+    h += '<div class="tabs" role="tablist">' + [['contacts', 'Contacts'], ['email', 'L’email type'], ['reglages', 'Réglages']].map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    h += '<section id="panel">' + (state.tab === 'contacts' ? viewContacts() : state.tab === 'email' ? viewEmail() : viewReglages()) + '</section>';
+    root.innerHTML = h;
+  }
+
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function prepare(c) {
+    var m = mailto(c);
+    state.pending = {}; state.pending[c.id] = m.court ? 'ouvert-court' : 'ouvert';
+    if (m.court) { var t = message(c); copy(t.corps).catch(function () {}); }
+    render();
+    location.href = m.href;
+  }
+
+  root.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.id === 'out') { sessionStorage.removeItem(SESSION); location.reload(); return; }
+    if (t.dataset && t.dataset.tab) { state.tab = t.dataset.tab; state.pending = {}; render(); return; }
+    if (t.id === 'csv') {
+      var rows = [['Catégorie', 'Média', 'Prénom', 'Nom', 'Fonction', 'Email', 'Page de contact', 'Suivi', 'Date']].concat(contacts().map(function (c) { return [c.categorie, c.media, c.prenom, c.nom, c.role, c.email, c.page || '', ETATS[c.suivi.etat], c.suivi.date || '']; }));
+      download('contacts-presse.csv', '﻿' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
+      return;
+    }
+    if (t.id === 'exp') { download('suivi-presse-' + state.user + '.json', JSON.stringify(state.local, null, 2), 'application/json'); return; }
+    if (t.id === 'e-save') {
+      state.local.email = { objet: document.getElementById('e-objet').value, corps: document.getElementById('e-corps').value };
+      saveLocal(); render(); document.getElementById('e-msg').textContent = 'Texte enregistré.'; return;
+    }
+    if (t.id === 'e-reset') { delete state.local.email; saveLocal(); render(); return; }
+    if (t.id === 'r-save') {
+      state.local.reglages = { lienLecture: document.getElementById('r-lecture').value.trim(), code: document.getElementById('r-code').value.trim(), lienAmazon: document.getElementById('r-amazon').value.trim(), signature: document.getElementById('r-sign').value.trim(), confirme: document.getElementById('r-ok').checked };
+      saveLocal(); render(); document.getElementById('r-msg').textContent = 'Réglages enregistrés.'; return;
+    }
+    var card = t.closest ? t.closest('.contact') : null;
+    if (!card || !t.dataset || !t.dataset.act) return;
+    var id = card.dataset.id;
+    var c = contacts().filter(function (x) { return x.id === id; })[0];
+    var act = t.dataset.act;
+    if (act === 'prep' || act === 'force') {
+      ev.preventDefault();
+      if (!c.email) return;
+      if (act === 'prep' && !reglages().confirme) { state.pending = {}; state.pending[id] = 'avert'; render(); return; }
+      prepare(c);
+    } else if (act === 'form' || act === 'forceform') {
+      ev.preventDefault();
+      if (act === 'form' && !reglages().confirme) { state.pending = {}; state.pending[id] = 'avert-form'; render(); return; }
+      var mf = message(c);
+      copy(mf.objet + '\n\n' + mf.corps).catch(function () {});
+      window.open(c.page, '_blank', 'noopener');
+      state.pending = {}; state.pending[id] = 'form'; render();
+    } else if (act === 'copier') {
+      var m = message(c);
+      copy(m.objet + '\n\n' + m.corps).then(function () { state.pending = {}; state.pending[id] = 'copie'; render(); }, function () {});
+    } else if (act === 'envoye') {
+      ev.preventDefault(); setSuivi(id, { etat: 'sent', date: today() }); state.pending = {}; render();
+    } else if (act === 'suppr') {
+      ev.preventDefault();
+      state.local.ajouts = (state.local.ajouts || []).filter(function (x) { return x.id !== id; }); saveLocal(); render();
+    }
+  });
+  root.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'f-cat') { state.filtreCat = t.value; render(); return; }
+    if (t.id === 'f-etat') { state.filtreEtat = t.value; render(); return; }
+    if (t.id === 'imp' && t.files && t.files[0]) {
+      t.files[0].text().then(function (txt) {
+        var inc = JSON.parse(txt);
+        ['suivi', 'mails'].forEach(function (k) { state.local[k] = Object.assign({}, inc[k] || {}, state.local[k] || {}); });
+        var ids = (state.local.ajouts || []).map(function (x) { return x.id; });
+        state.local.ajouts = (state.local.ajouts || []).concat((inc.ajouts || []).filter(function (x) { return ids.indexOf(x.id) < 0; }));
+        saveLocal(); render();
+      }).catch(function () {});
+      return;
+    }
+    var card = t.closest ? t.closest('.contact') : null;
+    if (!card || !t.dataset) return;
+    var id = card.dataset.id;
+    if (t.dataset.act === 'etat') { setSuivi(id, { etat: t.value, date: t.value === 'todo' ? '' : today() }); render(); }
+    if (t.dataset.act === 'mail') { state.local.mails = state.local.mails || {}; state.local.mails[id] = t.value.trim(); saveLocal(); render(); }
+  });
+  root.addEventListener('input', function (ev) {
+    if (ev.target.id === 'f-q') {
+      state.q = ev.target.value; var pos = ev.target.selectionStart; render();
+      var f = document.getElementById('f-q'); f.focus(); f.setSelectionRange(pos, pos);
+    }
+  });
+  root.addEventListener('submit', function (ev) {
+    if (ev.target.id !== 'add') return;
+    ev.preventDefault();
+    var v = function (i) { return document.getElementById(i).value.trim(); };
+    state.local.ajouts = state.local.ajouts || [];
+    state.local.ajouts.push({ id: 'perso-' + Date.now(), local: true, categorie: v('a-cat'), media: v('a-media'), prenom: v('a-prenom'), nom: v('a-nom'), role: v('a-role'), email: v('a-email'), page: '', source: '', note: 'Ajouté par ' + state.user + ' le ' + frDate(today()) + '.' });
+    saveLocal(); render();
+  });
+
+  function start(user, data) {
+    state.user = user; state.base = data; state.local = loadLocal(); render();
+  }
+
+  var form = document.getElementById('login');
+  var err = document.getElementById('err');
+  if (!window.crypto || !crypto.subtle) { err.textContent = 'Ce navigateur ne permet pas d’ouvrir l’espace privé. Essayez avec un navigateur récent.'; return; }
+
+  (async function resume() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem(SESSION));
+      if (!s) return;
+      var vault = await getVault();
+      start(s.user, await openData(vault, b64d(s.k)));
+    } catch (e) { sessionStorage.removeItem(SESSION); }
+  })();
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var btn = document.getElementById('go');
+    var user = document.getElementById('user').value.trim().toLowerCase();
+    var pw = document.getElementById('pass').value.trim();
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Vérification…';
+    try {
+      var vault = await getVault();
+      var raw = await unlock(vault, user, pw);
+      var data = await openData(vault, raw);
+      try { sessionStorage.setItem(SESSION, JSON.stringify({ user: user, k: b64e(raw) })); } catch (e) { /* session non mémorisée */ }
+      start(user, data);
+    } catch (e) {
+      err.textContent = e && e.message === 'coffre' ? 'Les données n’ont pas pu être chargées. Réessayez dans un instant.' : 'Identifiant ou mot de passe incorrect.';
+      btn.disabled = false; btn.textContent = 'Se connecter';
+    }
+  });
+})();
+</script>
+</body>
+</html>

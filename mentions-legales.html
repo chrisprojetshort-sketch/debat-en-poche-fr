@@ -33,7 +33,7 @@
       <h3>Éditeur du site</h3>
       <p>Le site debat-en-poche.fr est édité par Christophe Poncin, auteur des livres de la collection Le débat en poche.<br>
       Directeur de la publication&nbsp;: Christophe Poncin.<br>
-      Contact&nbsp;: <a href="mailto:contact@debat-en-poche.fr">contact@debat-en-poche.fr</a></p>
+      Contact&nbsp;: <a data-m="rf.ehcop-ne-tabed|tcatnoc" data-show href="/">contact [at] debat-en-poche.fr</a></p>
 
       <h3>Hébergement</h3>
       <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
@@ -64,5 +64,12 @@
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-m]').forEach(function (a) {
+  var e = a.getAttribute('data-m').split('').reverse().join('').replace('|', '@');
+  a.href = 'mailto:' + e;
+  if (a.hasAttribute('data-show')) a.textContent = e;
+});
+</script>
 </body>
 </html>

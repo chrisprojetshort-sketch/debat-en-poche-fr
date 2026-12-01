@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dossier de presse · Le débat en poche</title>
+<style>
+@font-face { font-family: "Playfair Display"; font-weight: 700; src: url("playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400; font-style: italic; src: url("playfair-display-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400; src: url("archivo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400; font-style: italic; src: url("archivo-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("archivo-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800; src: url("archivo-latin-800-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 0; }
+:root { --paper: #f6f0e4; --deep: #ece3d1; --ink: #2a2522; --soft: #5b534d; --navy: #1a2b40; --brown: #3e1d1a; --red: #d43d36; --rule: #cfc6b5; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Archivo", Arial, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 15mm 16mm; overflow: hidden; page-break-after: always; position: relative; }
+.page:last-child { page-break-after: auto; }
+h1, h2, h3, p { margin: 0; }
+.serif { font-family: "Playfair Display", Georgia, serif; }
+.head { background: var(--paper); margin: -15mm -16mm 0; padding: 12mm 16mm 9mm; display: flex; justify-content: space-between; align-items: center; }
+.head .lbl { font-weight: 600; font-size: 9pt; color: var(--soft); }
+.head .wm { color: var(--navy); line-height: .95; margin: 3mm 0 4mm; }
+.head .wm .a { display: block; font-family: "Playfair Display", serif; font-weight: 700; font-size: 40pt; }
+.head .wm .b { display: block; font-family: "Playfair Display", serif; font-style: italic; font-size: 34pt; padding-left: 10mm; }
+.head .by { font-weight: 600; font-size: 9pt; color: var(--soft); }
+.head .covers { display: flex; gap: 4mm; }
+.head .covers img { width: 30mm; border-radius: 1.5px; box-shadow: 0 6px 14px rgba(26,20,18,.35); }
+.oneline { font-family: "Playfair Display", serif; font-weight: 700; font-size: 14.5pt; line-height: 1.32; color: var(--navy); margin: 8mm 0 6mm; }
+.rtitle { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13pt; color: var(--navy); margin-bottom: 2mm; }
+.lead { font-weight: 600; margin-bottom: 4mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.cols p + p { margin-top: 3mm; }
+.trois { display: grid; grid-template-columns: 52mm 1fr; gap: 7mm; align-items: center; margin-top: 7mm; }
+.trois img { width: 100%; mix-blend-mode: multiply; }
+h2 { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13pt; color: var(--navy); margin-bottom: 2.5mm; }
+.band { position: absolute; left: 16mm; right: 16mm; bottom: 15mm; background: var(--navy); color: #f6f0e4; border-radius: 2px; padding: 6mm 7mm; }
+.band p { font-size: 9pt; }
+.band .big { font-weight: 800; font-size: 13pt; color: #82bdfb; margin: 1.5mm 0; }
+.rubs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin-bottom: 7mm; }
+.rubs div { border-left: 2px solid var(--rule); padding-left: 3.5mm; }
+.rubs strong { color: var(--navy); }
+.quote { border-left: 3px solid var(--red); padding: .5mm 0 .5mm 4mm; margin-bottom: 4mm; }
+.quote p { font-family: "Playfair Display", serif; font-style: italic; font-size: 11pt; line-height: 1.4; }
+.quote .src { font-family: "Archivo", sans-serif; font-style: normal; font-size: 7.5pt; color: var(--soft); margin-top: 1mm; }
+.quote .src em { font-style: italic; }
+.imgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; align-items: end; margin-bottom: 7mm; }
+.imgs figure { margin: 0; }
+.imgs img { width: 100%; mix-blend-mode: multiply; }
+.imgs figcaption { font-size: 7.5pt; color: var(--soft); margin-top: 1.5mm; }
+.imgs .note { font-size: 8pt; color: var(--soft); }
+.kit { list-style: none; padding: 0; margin: 0 0 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.kit li { border-left: 2px solid var(--rule); padding-left: 3.5mm; }
+.kit strong { color: var(--navy); display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 8.7pt; }
+th, td { text-align: left; vertical-align: top; padding: 2mm 0; border-top: 1px solid #ddd3c2; }
+th { width: 30mm; font-weight: 600; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="head">
+    <div>
+      <p class="lbl">Dossier de presse</p>
+      <h1 class="wm"><span class="a">Le débat</span><span class="b">en poche</span></h1>
+      <p class="by">Christophe Poncin</p>
+    </div>
+    <div class="covers"><img src="couverture-lfi.jpg" alt=""><img src="couverture-rn.jpg" alt=""></div>
+  </div>
+
+  <p class="oneline">Un informaticien belge, ni journaliste ni politologue, a lu les programmes de LFI et du RN calculatrice à la main, et en a tiré deux petits livres pour que chacun puisse en débattre.</p>
+
+  <p class="rtitle">Un informaticien belge met les programmes de LFI et du RN à la portée de tous</p>
+  <p class="lead">À quelques mois de la présidentielle de 2027, Christophe Poncin publie <em>Le débat en poche</em>, deux petits livres qui passent au crible quinze promesses de La France insoumise et quinze propositions du Rassemblement national. Sa méthode&nbsp;: les chiffres publics, la calculatrice, et la meilleure réponse du camp d’en face.</p>
+  <div class="cols">
+    <div>
+      <p>Informaticien de formation, il n’est ni journaliste, ni politologue, ni élu. Mais il suit depuis toujours la politique de ses voisins français, et il en est convaincu&nbsp;: la politique est l’affaire de tous. Elle touche aux salaires, aux impôts, aux retraites, et chaque citoyen devrait pouvoir se l’approprier.</p>
+      <p>D’où ces livres&nbsp;: mettre les programmes à la portée de chacun, sans les simplifier. Le SMIC à 1&nbsp;700 euros, le litre à 1,70&nbsp;€, la retraite à 60 ans côté LFI&nbsp;; les propositions du RN passées à la même grille de l’autre côté.</p>
+    </div>
+    <div>
+      <p>Ces livres ne prétendent pas clore la discussion&nbsp;: ce sont des outils pour l’engager, au travail, entre amis ou au repas de famille. Chaque chapitre expose aussi le meilleur argument du parti concerné, parce qu’un débat ne se gagne pas contre une caricature.</p>
+      <p>Les deux livres ne sont financés par aucun parti politique. Ils sont disponibles sur Amazon, en impression à la demande.</p>
+    </div>
+  </div>
+
+  <div class="trois">
+    <img src="illustration-addition.png" alt="">
+    <div>
+      <h2>En trois phrases</h2>
+      <p>Christophe Poncin est informaticien de formation et suit depuis toujours la politique française, en voisin belge. Convaincu que la politique est l’affaire de tous, il a lu les programmes de LFI et du RN calculatrice à la main pour les mettre à la portée de chacun, sans les simplifier. Ses deux petits livres, <em>Le débat en poche</em>, ne prétendent pas clore la discussion&nbsp;: ce sont des outils pour l’engager.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <p>Exemplaire de presse, extrait, image en haute définition, interview&nbsp;: tout passe par la page presse.</p>
+    <p class="big">debat-en-poche.fr/presse</p>
+    <p>Textes à reprendre, dessins et couvertures à télécharger, adresse de contact.</p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>Comment se lit un chapitre</h2>
+  <div class="rubs">
+    <div><strong>L’argument en 10 secondes.</strong> Le cœur du chapitre, à retenir si vous n’avez qu’une minute.</div>
+    <div><strong>Le texte.</strong> Ce que dit exactement le programme, ce que cela coûte, qui paie, les chiffres officiels, et la meilleure réponse du parti.</div>
+    <div><strong>Noir sur blanc.</strong> Les documents précis du chapitre, avec leur date&nbsp;: programme, budget, rapports publics.</div>
+    <div><strong>La réplique.</strong> Une question courte, à poser telle quelle au prochain repas de famille.</div>
+  </div>
+
+  <h2>Extraits</h2>
+  <div class="quote"><p>«&nbsp;Cette année, le Père Noël a un programme. Dans la hotte&nbsp;: un SMIC à 1&nbsp;700 euros nets, le plein à 1,70&nbsp;€ le litre, la retraite à 60 ans […]. Avouons-le&nbsp;: c’est tentant. Mais à Noël comme ailleurs, il arrive toujours un moment où quelqu’un regarde le ticket de caisse. Ce livre, c’est ce moment-là.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, introduction</p></div>
+  <div class="quote"><p>«&nbsp;Je suis pour mieux payer le travail. Mais la boulangerie du coin, qui l’aidera à payer la hausse chaque mois&nbsp;?&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, chapitre 1, la réplique</p></div>
+  <div class="quote"><p>«&nbsp;Les promesses sont généreuses. Ici, on fait l’addition.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, introduction</p></div>
+
+  <h2 style="margin-top:6mm">Images du livre</h2>
+  <div class="imgs">
+    <figure><img src="illustration-smic.png" alt=""><figcaption>Chapitre 1, le SMIC à 1&nbsp;700&nbsp;€</figcaption></figure>
+    <figure><img src="illustration-carburant.png" alt=""><figcaption>Chapitre 2, le litre à 1,70&nbsp;€</figcaption></figure>
+    <p class="note">Ces dessins, celui de la première page et les couvertures se téléchargent sur debat-en-poche.fr/presse. Reproduction libre pour parler des livres, avec le crédit «&nbsp;Le débat en poche&nbsp;».</p>
+  </div>
+
+  <h2>À votre disposition</h2>
+  <ul class="kit">
+    <li><strong>Textes prêts à reprendre</strong>En une phrase, en trois phrases, communiqué complet&nbsp;: debat-en-poche.fr/presse</li>
+    <li><strong>Images</strong>Trois dessins du livre, les deux couvertures, un visuel large pour une tête d’article.</li>
+    <li><strong>Extraits</strong>Citations de l’introduction et du chapitre&nbsp;1 du livre sur LFI.</li>
+    <li><strong>Sur simple demande</strong>Exemplaire de presse, fichiers en haute définition, un chapitre en extrait, interview.</li>
+  </ul>
+
+  <h2>Les livres</h2>
+  <table>
+    <tr><th>Titres</th><td>15 arguments pour ne pas voter LFI · 15 arguments pour ne pas voter RN (collection Le débat en poche)</td></tr>
+    <tr><th>Auteur</th><td>Christophe Poncin. Belge, informaticien de formation, il travaille dans une université.</td></tr>
+    <tr><th>Format et vente</th><td>Livre de poche, imprimé à la demande, en vente sur Amazon</td></tr>
+    <tr><th>Sources</th><td>Programmes et documents budgétaires des partis, Insee, Cour des comptes, Eurostat, Dares, DREES, Banque de France, RTE, rapports parlementaires. Chiffres du livre sur LFI arrêtés au 24 novembre 2026.</td></tr>
+    <tr><th>Indépendance</th><td>Aucun financement d’un parti politique</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

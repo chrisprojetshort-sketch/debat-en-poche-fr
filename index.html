@@ -135,11 +135,12 @@
     <div class="wrap">
       <div class="prose">
         <h2 id="auteurs-titre">Un Belge et une calculatrice</h2>
-        <p class="big">Je suis informaticien de formation. La politique n’est pas mon métier&nbsp;: je ne suis ni journaliste, ni politologue, ni élu. Mais je suis depuis toujours de près la politique de nos voisins français.</p>
+        <p class="big">Je suis informaticien de formation. La politique n’est pas mon métier&nbsp;: je ne suis ni journaliste, ni politologue, ni élu. Mais depuis toujours, je m’intéresse de près à la politique de nos voisins français.</p>
         <p>Je crois que la politique est l’affaire de tous. Elle touche à nos salaires, à nos impôts, à nos retraites, que l’on s’y intéresse ou non. Chaque citoyen devrait pouvoir se l’approprier, programmes et chiffres compris, parce qu’elle le concerne.</p>
         <p>C’est le sens de ces livres&nbsp;: mettre les programmes à la portée de tous, sans les simplifier. Les chiffres sont là, les sources aussi, et chacun peut vérifier.</p>
         <p>Ils ne prétendent pas clore la discussion. Ce sont des outils pour l’engager, au travail, entre amis ou au repas de famille.</p>
         <p class="signature">Christophe Poncin</p>
+        <p class="write">Une question, une remarque, une erreur repérée&nbsp;? Écrivez-moi&nbsp;: <a data-m="rf.ehcop-ne-tabed|tcatnoc" data-show href="/">contact [at] debat-en-poche.fr</a></p>
       </div>
     </div>
   </section>
@@ -156,5 +157,12 @@
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-m]').forEach(function (a) {
+  var e = a.getAttribute('data-m').split('').reverse().join('').replace('|', '@');
+  a.href = 'mailto:' + e;
+  if (a.hasAttribute('data-show')) a.textContent = e;
+});
+</script>
 </body>
 </html>

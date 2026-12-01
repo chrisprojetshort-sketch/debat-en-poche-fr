@@ -115,22 +115,32 @@
         <h2 id="extraits-titre">Extraits</h2>
       </div>
       <div class="excerpts">
-        <blockquote class="excerpt lead">
-          <p>«&nbsp;Cette année, le Père Noël a un programme. Dans la hotte&nbsp;: un SMIC à 1&nbsp;700 euros nets, le plein à 1,70&nbsp;€ le litre, la retraite à 60 ans […]. Avouons-le&nbsp;: c’est tentant. Mais à Noël comme ailleurs, il arrive toujours un moment où quelqu’un regarde le ticket de caisse. Ce livre, c’est ce moment-là.&nbsp;»</p>
-          <footer><em>15 arguments pour ne pas voter LFI</em>, introduction</footer>
-        </blockquote>
-        <div class="excerpts-side">
-          <blockquote class="excerpt">
+        <div class="excerpt-col">
+          <blockquote class="excerpt lfi lead">
+            <p>«&nbsp;Cette année, le Père Noël a un programme. Dans la hotte&nbsp;: un SMIC à 1&nbsp;700 euros nets, le plein à 1,70&nbsp;€ le litre, la retraite à 60 ans […]. Avouons-le&nbsp;: c’est tentant. Mais à Noël comme ailleurs, il arrive toujours un moment où quelqu’un regarde le ticket de caisse. Ce livre, c’est ce moment-là.&nbsp;»</p>
+            <footer><em>15 arguments pour ne pas voter LFI</em>, introduction</footer>
+          </blockquote>
+          <blockquote class="excerpt lfi">
             <p>«&nbsp;Je suis pour mieux payer le travail. Mais la boulangerie du coin, qui l’aidera à payer la hausse chaque mois&nbsp;?&nbsp;»</p>
             <footer><em>15 arguments pour ne pas voter LFI</em>, chapitre 1, la réplique</footer>
           </blockquote>
-          <blockquote class="excerpt">
+          <blockquote class="excerpt lfi">
             <p>«&nbsp;Les promesses sont généreuses. Ici, on fait l’addition.&nbsp;»</p>
             <footer><em>15 arguments pour ne pas voter LFI</em>, introduction</footer>
           </blockquote>
-          <blockquote class="excerpt">
-            <p>«&nbsp;En politique comme au restaurant, il arrive toujours un moment où quelqu’un regarde l’addition. Ce livre, c’est ce moment-là.&nbsp;»</p>
+        </div>
+        <div class="excerpt-col">
+          <blockquote class="excerpt rn lead">
+            <p>«&nbsp;Au menu&nbsp;: la retraite à 60 ans pour ceux qui ont commencé tôt, la TVA à 5,5&nbsp;% sur l’électricité et les carburants, pas d’impôt sur le revenu avant 30 ans […]. Avouons-le&nbsp;: ça parle. Qui est contre l’ordre et le pouvoir d’achat&nbsp;? Mais en politique comme au restaurant, il arrive toujours un moment où quelqu’un regarde l’addition. Ce livre, c’est ce moment-là.&nbsp;»</p>
             <footer><em>15 arguments pour ne pas voter RN</em>, introduction</footer>
+          </blockquote>
+          <blockquote class="excerpt rn">
+            <p>«&nbsp;Mettre les Français en tête de liste ne construit aucun logement. Et sans loi SRU, plus d’obligation d’en bâtir. Où logerez-vous ceux qui attendent&nbsp;?&nbsp;»</p>
+            <footer><em>15 arguments pour ne pas voter RN</em>, chapitre 1, la réplique</footer>
+          </blockquote>
+          <blockquote class="excerpt rn">
+            <p>«&nbsp;Les slogans sont simples. Ici, on fait l’addition.&nbsp;»</p>
+            <footer><em>15 arguments pour ne pas voter RN</em>, quatrième de couverture</footer>
           </blockquote>
         </div>
       </div>
@@ -266,7 +276,7 @@
     <nav aria-label="Liens de pied de page">
       <a href="/presse" aria-current="page">Presse</a>
       <a href="/mentions-legales">Mentions légales</a>
-      <a data-m="rf.ehcop-ne-tabed|tcatnoc" href="/">Contact</a>
+      <a data-m="rf.ehcop-ne-tabed|tcatnoc" data-show href="/">contact [at] debat-en-poche.fr</a>
       <a class="quiet" href="/acces" rel="nofollow">Connexion</a>
     </nav>
   </div>
@@ -276,6 +286,14 @@ document.querySelectorAll('[data-m]').forEach(function (a) {
   var e = a.getAttribute('data-m').split('').reverse().join('').replace('|', '@');
   a.href = 'mailto:' + e;
   if (a.hasAttribute('data-show')) a.textContent = e;
+  a.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(e).then(function () {
+      var t = a.textContent;
+      a.textContent = 'Adresse copiée\u00a0: ' + e;
+      setTimeout(function () { a.textContent = t; }, 3000);
+    }, function () {});
+  });
 });
 </script>
 </body>

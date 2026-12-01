@@ -450,3 +450,11 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-variant-numeric: lining-nums; }
 .pitch { padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
 .pitch p { max-width: 44rem; margin: 0 auto; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.45; color: var(--navy); }
 .vitrine { padding-bottom: 0; }
+
+/* Extraits : moitié LFI (rouge), moitié RN (bleu) */
+.excerpts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.excerpt-col { display: grid; gap: 1.75rem; align-content: start; }
+.excerpt.lfi { border-left-color: var(--red); }
+.excerpt.rn { border-left-color: var(--blue); }
+.excerpt-col .excerpt.lead p { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.excerpt-col .excerpt:not(.lead) p { font-size: 1.15rem; }

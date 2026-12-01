@@ -149,7 +149,7 @@
     <nav aria-label="Liens de pied de page">
       <a href="/presse">Presse</a>
       <a href="/mentions-legales">Mentions légales</a>
-      <a data-m="rf.ehcop-ne-tabed|tcatnoc" href="/">Contact</a>
+      <a data-m="rf.ehcop-ne-tabed|tcatnoc" data-show href="/">contact [at] debat-en-poche.fr</a>
       <a class="quiet" href="/acces" rel="nofollow">Connexion</a>
     </nav>
   </div>
@@ -159,6 +159,14 @@ document.querySelectorAll('[data-m]').forEach(function (a) {
   var e = a.getAttribute('data-m').split('').reverse().join('').replace('|', '@');
   a.href = 'mailto:' + e;
   if (a.hasAttribute('data-show')) a.textContent = e;
+  a.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(e).then(function () {
+      var t = a.textContent;
+      a.textContent = 'Adresse copiée\u00a0: ' + e;
+      setTimeout(function () { a.textContent = t; }, 3000);
+    }, function () {});
+  });
 });
 </script>
 </body>

@@ -45,6 +45,9 @@ h2 { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13pt; 
 .quote p { font-family: "Playfair Display", serif; font-style: italic; font-size: 11pt; line-height: 1.4; }
 .quote .src { font-family: "Archivo", sans-serif; font-style: normal; font-size: 7.5pt; color: var(--soft); margin-top: 1mm; }
 .quote .src em { font-style: italic; }
+.quote.rn { border-left-color: #3588d4; }
+.qcols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+.qcols .quote p:not(.src) { font-size: 10.5pt; }
 .imgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; align-items: end; margin-bottom: 5mm; }
 .imgs figure { margin: 0; }
 .imgs img { width: 100%; mix-blend-mode: multiply; }
@@ -110,9 +113,16 @@ th { width: 30mm; font-weight: 600; color: var(--soft); }
   </div>
 
   <h2>Extraits</h2>
-  <div class="quote"><p>«&nbsp;Cette année, le Père Noël a un programme. Dans la hotte&nbsp;: un SMIC à 1&nbsp;700 euros nets, le plein à 1,70&nbsp;€ le litre, la retraite à 60 ans […]. Avouons-le&nbsp;: c’est tentant. Mais à Noël comme ailleurs, il arrive toujours un moment où quelqu’un regarde le ticket de caisse. Ce livre, c’est ce moment-là.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, introduction</p></div>
-  <div class="quote"><p>«&nbsp;Je suis pour mieux payer le travail. Mais la boulangerie du coin, qui l’aidera à payer la hausse chaque mois&nbsp;?&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, chapitre 1, la réplique</p></div>
-  <div class="quote"><p>«&nbsp;En politique comme au restaurant, il arrive toujours un moment où quelqu’un regarde l’addition. Ce livre, c’est ce moment-là.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter RN</em>, introduction</p></div>
+  <div class="qcols">
+    <div>
+      <div class="quote lfi"><p>«&nbsp;Je suis pour mieux payer le travail. Mais la boulangerie du coin, qui l’aidera à payer la hausse chaque mois&nbsp;?&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, chapitre 1, la réplique</p></div>
+      <div class="quote lfi"><p>«&nbsp;Les promesses sont généreuses. Ici, on fait l’addition.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter LFI</em>, introduction</p></div>
+    </div>
+    <div>
+      <div class="quote rn"><p>«&nbsp;Mettre les Français en tête de liste ne construit aucun logement. Et sans loi SRU, plus d’obligation d’en bâtir. Où logerez-vous ceux qui attendent&nbsp;?&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter RN</em>, chapitre 1, la réplique</p></div>
+      <div class="quote rn"><p>«&nbsp;Les slogans sont simples. Ici, on fait l’addition.&nbsp;»</p><p class="src"><em>15 arguments pour ne pas voter RN</em>, quatrième de couverture</p></div>
+    </div>
+  </div>
 
   <h2 style="margin-top:4mm">Images des livres</h2>
   <div class="imgs">

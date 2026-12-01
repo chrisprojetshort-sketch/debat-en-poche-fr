@@ -75,7 +75,22 @@
     </div>
   </section>
 
-  <section class="section deep" id="sommaire" aria-labelledby="sommaire-titre">
+  <section class="section deep" aria-labelledby="mode-titre">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="mode-titre">Comment se lit un chapitre</h2>
+        <p>Chaque chapitre tient sur une double page et se lit en cinq minutes. Il suit toujours le même chemin.</p>
+      </div>
+      <ol class="how">
+        <li><h3>L’argument en 10 secondes</h3><p>Le cœur du chapitre, à retenir si vous n’avez qu’une minute.</p></li>
+        <li><h3>Le texte</h3><p>Ce que dit exactement le programme, ce que cela coûte, qui paie, et les chiffres officiels qui permettent de vérifier. Avec la meilleure réponse des insoumis&nbsp;: on débat mieux contre un argument que contre une caricature.</p></li>
+        <li><h3>Noir sur blanc</h3><p>Les documents précis sur lesquels s’appuie le chapitre, avec leur date&nbsp;: programme, budget, rapports publics.</p></li>
+        <li><h3>La réplique</h3><p>Une question courte, à poser telle quelle au prochain repas de famille.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="sommaire" aria-labelledby="sommaire-titre">
     <div class="wrap">
       <div class="section-head">
         <h2 id="sommaire-titre">Les quinze chapitres</h2>
@@ -101,7 +116,7 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="sources-titre">
+  <section class="section deep" aria-labelledby="sources-titre">
     <div class="wrap">
       <div class="section-head">
         <h2 id="sources-titre">Les sources</h2>
@@ -116,7 +131,7 @@
     </div>
   </section>
 
-  <section class="section deep">
+  <section class="section">
     <div class="wrap">
       <p class="closing">Les promesses sont généreuses. Ici, on fait l’addition.</p>
       <div class="actions" style="margin-top:1.75rem">
@@ -134,9 +149,17 @@
     <nav aria-label="Liens de pied de page">
       <a href="/presse">Presse</a>
       <a href="/mentions-legales">Mentions légales</a>
+      <a data-m="rf.ehcop-ne-tabed|tcatnoc" href="/">Contact</a>
       <a class="quiet" href="/acces" rel="nofollow">Connexion</a>
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-m]').forEach(function (a) {
+  var e = a.getAttribute('data-m').split('').reverse().join('').replace('|', '@');
+  a.href = 'mailto:' + e;
+  if (a.hasAttribute('data-show')) a.textContent = e;
+});
+</script>
 </body>
 </html>

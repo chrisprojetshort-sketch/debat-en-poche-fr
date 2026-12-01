@@ -445,3 +445,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-variant-numeric: lining-nums; }
 .kit-more strong { color: var(--ink); }
 .write { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--ink-soft); }
 .write a { color: var(--navy); font-weight: 700; }
+
+/* Accueil : bandeau court « pourquoi ces livres » */
+.pitch { padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+.pitch p { max-width: 44rem; margin: 0 auto; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.45; color: var(--navy); }
+.vitrine { padding-bottom: 0; }

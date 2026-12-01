@@ -458,3 +458,4 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-variant-numeric: lining-nums; }
 .excerpt.rn { border-left-color: var(--blue); }
 .excerpt-col .excerpt.lead p { font-size: clamp(1.25rem, 2vw, 1.55rem); }
 .excerpt-col .excerpt:not(.lead) p { font-size: 1.15rem; }
+.sources.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }

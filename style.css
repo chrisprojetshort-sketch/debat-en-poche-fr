@@ -382,3 +382,56 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-variant-numeric: lining-nums; }
 @media (max-width: 36rem) { .book2 .actions { flex-direction: column; align-items: stretch; } .book2 .tag { font-size: .95rem; } }
 .prose { max-width: var(--measure); }
 .prose p { font-size: 1.1rem; }
+
+/* Double page du livre (accueil) */
+.open-book {
+  --page-w: min(23rem, 44vw);
+  margin: 0 auto; display: grid; grid-template-columns: var(--page-w) var(--page-w); justify-content: center;
+  filter: drop-shadow(0 26px 30px rgba(26, 20, 18, .28));
+}
+.leaf {
+  position: relative; aspect-ratio: 110 / 178; background: #fbf8f1; color: var(--ink);
+  padding: 2.1rem 1.7rem 2.4rem; display: flex; flex-direction: column; font-size: .84rem; line-height: 1.45;
+}
+.leaf.left { border-radius: 4px 0 0 4px; background: linear-gradient(to left, rgba(0,0,0,.09), rgba(0,0,0,0) 2.2rem), #fbf8f1; }
+.leaf.right { border-radius: 0 4px 4px 0; background: linear-gradient(to right, rgba(0,0,0,.09), rgba(0,0,0,0) 2.2rem), #fbf8f1; }
+.leaf p { margin: 0; }
+.leaf .run { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .5rem; }
+.leaf h3 { font-family: var(--sans); font-weight: 800; font-size: 1.22rem; line-height: 1.2; margin-bottom: 1rem; }
+.leaf .rub { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .3rem; }
+.leaf .b10 { position: relative; background: var(--paper-deep); border-radius: 3px; padding: .8rem .9rem; }
+.leaf .b10 p { font-weight: 600; }
+.leaf.left img { mix-blend-mode: multiply; width: 100%; height: auto; margin-block: auto; }
+.leaf .body { position: relative; }
+.greek { display: grid; gap: .55rem; margin: .35rem 0 .5rem; }
+.greek i { display: block; height: .42rem; border-radius: 2px; background: #ddd5c6; }
+.greek i:nth-child(3n) { width: 92%; } .greek i:nth-child(4n) { width: 97%; } .greek i:nth-child(5n) { width: 88%; } .greek i:last-child { width: 55%; }
+.greek-note { font-size: .72rem; font-style: italic; color: var(--ink-soft); }
+.leaf .nsb2 { position: relative; border: 1.5px solid var(--ink); padding: .7rem .85rem; margin-top: auto; font-size: .76rem; line-height: 1.4; }
+.leaf .rep2 { position: relative; border-left: 4px solid var(--ink); padding: .15rem 0 .15rem .85rem; margin-top: 1rem; margin-bottom: .6rem; }
+.leaf .rep2 p { font-family: var(--serif); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+.leaf .folio { position: absolute; bottom: .9rem; font-size: .7rem; color: var(--ink-soft); }
+.leaf.left .folio { left: 1.7rem; } .leaf.right .folio { right: 1.7rem; }
+.mark {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--red); color: #fff; font-weight: 800; font-size: .85rem; line-height: 1; flex: none;
+}
+.leaf .mark { position: absolute; top: -.8rem; right: -.8rem; box-shadow: 0 0 0 3px var(--paper-deep); }
+.legend { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; max-width: 60rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.legend li { display: flex; gap: .75rem; align-items: flex-start; }
+.legend h3 { font-family: var(--sans); font-weight: 800; font-size: 1rem; color: var(--navy); margin-bottom: .25rem; }
+.legend p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 52rem) { .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .open-book { --page-w: min(23rem, 100%); grid-template-columns: var(--page-w); }
+  .leaf.left { border-radius: 4px 4px 0 0; background: linear-gradient(to top, rgba(0,0,0,.08), rgba(0,0,0,0) 1.6rem), #fbf8f1; }
+  .leaf.right { border-radius: 0 0 4px 4px; background: linear-gradient(to bottom, rgba(0,0,0,.08), rgba(0,0,0,0) 1.6rem), #fbf8f1; }
+  .legend { grid-template-columns: 1fr; }
+}
+#auteurs .prose { margin-inline: auto; }
+
+/* Dessin intégré dans les pages livres */
+.dessin { margin: 0; align-self: center; }
+.dessin img { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; mix-blend-mode: multiply; }
+.dessin figcaption { max-width: 34rem; margin: 1.1rem auto 0; padding-top: .9rem; border-top: 1px solid var(--rule); font-size: .95rem; color: var(--ink-soft); text-align: center; }
+.dessin .lbl { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--red); margin-bottom: .25rem; }

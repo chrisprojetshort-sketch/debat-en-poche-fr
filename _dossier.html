@@ -42,7 +42,11 @@ h2 { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13pt; 
 .band { position: absolute; left: 16mm; right: 16mm; bottom: 15mm; background: var(--navy); color: #f6f0e4; border-radius: 2px; padding: 6mm 7mm; }
 .band p { font-size: 9pt; }
 .band .big { font-weight: 800; font-size: 13pt; color: #82bdfb; margin: 1.5mm 0; }
-.rubs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; margin-bottom: 5mm; }
+.band .mailp { margin-top: 2mm; font-weight: 600; font-size: 10pt; }
+.band a { color: #f6f0e4; text-decoration: none; }
+td a { color: var(--navy); text-decoration: none; }
+.buyl { white-space: nowrap; }
+.rubs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; margin-bottom: 4mm; }
 .rubs div { border-left: 2px solid var(--rule); padding-left: 3.5mm; }
 .rubs strong { color: var(--navy); }
 .quote { border-left: 3px solid var(--red); padding: .5mm 0 .5mm 4mm; margin-bottom: 3mm; }
@@ -52,16 +56,18 @@ h2 { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13pt; 
 .quote.rn { border-left-color: #3588d4; }
 .qcols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
 .qcols .quote p:not(.src) { font-size: 10.5pt; }
-.imgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; align-items: end; margin-bottom: 5mm; }
+.imgs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; align-items: end; margin-bottom: 4mm; }
 .imgs figure { margin: 0; }
 .imgs img { width: 100%; mix-blend-mode: multiply; }
 .imgs figcaption { font-size: 7.5pt; color: var(--soft); margin-top: 1.5mm; }
 .imgs .note { font-size: 8pt; color: var(--soft); }
-.kit { list-style: none; padding: 0; margin: 0 0 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.kit { list-style: none; padding: 0; margin: 0 0 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
 .kit li { border-left: 2px solid var(--rule); padding-left: 3.5mm; }
 .kit strong { color: var(--navy); display: block; }
 table { width: 100%; border-collapse: collapse; font-size: 8.7pt; }
-th, td { text-align: left; vertical-align: top; padding: 2mm 0; border-top: 1px solid #ddd3c2; }
+th, td { text-align: left; vertical-align: top; padding: 1.2mm 0; border-top: 1px solid #ddd3c2; }
+td.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+td.deux strong { color: var(--navy); font-style: italic; }
 th { width: 30mm; font-weight: 600; color: var(--soft); }
 </style>
 </head>
@@ -88,7 +94,7 @@ th { width: 30mm; font-weight: 600; color: var(--soft); }
     </div>
     <div>
       <p>Ces livres ne prétendent pas clore la discussion&nbsp;: ce sont des outils pour l’engager, au travail, entre amis ou au repas de famille. Chaque chapitre expose aussi le meilleur argument du parti concerné, parce qu’un débat ne se gagne pas contre une caricature.</p>
-      <p>Les deux livres ne sont financés par aucun parti politique. Ils sont disponibles sur Amazon, en impression à la demande.</p>
+      <p>Les deux livres ne sont financés par aucun parti politique. Ils sont disponibles sur Amazon.fr et Amazon.be, en impression à la demande.</p>
     </div>
   </div>
 
@@ -108,7 +114,8 @@ th { width: 30mm; font-weight: 600; color: var(--soft); }
   <div class="band">
     <p>Exemplaire de presse, extrait, image en haute définition, interview&nbsp;: tout passe par la page presse.</p>
     <p class="big">debat-en-poche.fr/presse</p>
-    <p>Textes à reprendre, dessins et couvertures à télécharger, adresse de contact.</p>
+    <p>Textes à reprendre, dessins et couvertures à télécharger, deux chapitres en accès libre.</p>
+    <p class="mailp">Contact presse&nbsp;: <a href="mailto:presse@debat-en-poche.fr">presse@debat-en-poche.fr</a></p>
   </div>
 </section>
 
@@ -133,7 +140,7 @@ th { width: 30mm; font-weight: 600; color: var(--soft); }
     </div>
   </div>
 
-  <h2 style="margin-top:4mm">Images des livres</h2>
+  <h2 style="margin-top:3mm">Images des livres</h2>
   <div class="imgs">
     <figure><img src="illustration-smic.png" alt=""><figcaption><em>15 arguments pour ne pas voter LFI</em>, chapitre 5. SMIC à 1&nbsp;700&nbsp;€&nbsp;: la hausse ne se paie pas toute seule</figcaption></figure>
     <figure><img src="illustration-autoroutes.png" alt=""><figcaption><em>15 arguments pour ne pas voter RN</em>, chapitre 10. Autoroutes&nbsp;: payer 40 milliards pour ce qui sera gratuit dans dix ans</figcaption></figure>
@@ -142,20 +149,18 @@ th { width: 30mm; font-weight: 600; color: var(--soft); }
 
   <h2>À votre disposition</h2>
   <ul class="kit">
-    <li><strong>Textes prêts à reprendre</strong>En une phrase, en trois phrases, communiqué complet&nbsp;: debat-en-poche.fr/presse</li>
-    <li><strong>Images</strong>Trois dessins par livre, un dessin de l’auteur, les deux couvertures, un visuel large.</li>
-    <li><strong>Extraits</strong>Citations des deux livres.</li>
+    <li><strong>Deux chapitres en accès libre</strong>debat-en-poche.fr/lfi-chapitre-5 (SMIC) et debat-en-poche.fr/rn-chapitre-1 (AME).</li>
     <li><strong>Sur simple demande</strong>Exemplaire de presse, fichiers en haute définition, un chapitre en extrait, interview.</li>
   </ul>
 
   <h2>Les livres</h2>
   <table>
-    <tr><th>Titres</th><td>15 arguments pour ne pas voter LFI · 15 arguments pour ne pas voter RN (collection Le débat en poche)</td></tr>
     <tr><th>Auteur</th><td>Christophe Poncin. Belge, informaticien dans une université.</td></tr>
-    <tr><th>Format et vente</th><td>Livre de poche, imprimé à la demande, en vente sur Amazon</td></tr>
+    <tr><th>Format</th><td>Broché, 11&nbsp;×&nbsp;17,8&nbsp;cm, imprimé à la demande. Dépôt légal D/2026/Christophe Poncin, éditeur.</td></tr>
+    <tr><th>Les livres</th><td class="deux"><div><strong>15 arguments pour ne pas voter LFI</strong><br>ISBN 979-8-14-805384-2 (9798148053842)<br>Amazon.fr&nbsp;: <a href="https://www.amazon.fr/dp/B0HTTV7V6L">www.amazon.fr/dp/B0HTTV7V6L</a><br>Amazon.be&nbsp;: <a href="https://www.amazon.com.be/dp/B0HTTV7V6L">www.amazon.com.be/dp/B0HTTV7V6L</a></div><div><strong>15 arguments pour ne pas voter RN</strong><br>ISBN 979-8-14-806209-7 (9798148062097)<br>Amazon.fr&nbsp;: <a href="https://www.amazon.fr/s?k=9798148062097">www.amazon.fr/s?k=9798148062097</a><br>Amazon.be&nbsp;: <a href="https://www.amazon.com.be/s?k=9798148062097">www.amazon.com.be/s?k=9798148062097</a></div></td></tr>
     <tr><th>Sources</th><td>Programmes, budgets et propositions de loi des partis, chiffres publics, analyses et textes juridiques : liste complète en page 38 de chaque livre et sur debat-en-poche.fr. Chiffres arrêtés au 1<sup>er</sup> décembre 2026 pour les deux livres.</td></tr>
     <tr><th>Fabrication</th><td>Texte écrit avec l’aide de Claude (Anthropic), relu, corrigé et validé par l’auteur. Illustrations créées avec ChatGPT (OpenAI).</td></tr>
-    <tr><th>Indépendance</th><td>Aucun financement d’un parti politique</td></tr>
+    <tr><th>Contact presse</th><td><a href="mailto:presse@debat-en-poche.fr">presse@debat-en-poche.fr</a> · debat-en-poche.fr/presse. Collection Le débat en poche, financée par aucun parti politique.</td></tr>
   </table>
 </section>
 

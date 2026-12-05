@@ -467,3 +467,89 @@ h1, h2, h3 { margin: 0; line-height: 1.1; font-variant-numeric: lining-nums; }
 .ia-bloc h3 { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--navy); margin: 0 0 .4rem; }
 .ia-bloc p { margin: 0; color: var(--ink); }
 .ia-bloc .ia-sign { margin-top: .5rem; font-weight: 600; color: var(--ink-soft); }
+
+/* ---------- 5 décembre 2026 : achat, lire un chapitre, pages chapitre ---------- */
+/* Boutons d'achat Amazon.fr / Amazon.be (ordre ajusté par achat.js) */
+.buy { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.buy-lbl { font-size: .92rem; font-weight: 600; color: var(--ink-soft); margin-right: .15rem; }
+.btn.amazon-alt { background: transparent; border-color: #f3a847; color: var(--ink); }
+.btn.amazon-alt:hover { background: rgba(243, 168, 71, .14); }
+.book-hero .buy-lbl, .chap-hero .buy-lbl { color: #e9e2d4; }
+.book-hero .btn.amazon-alt { color: var(--paper); }
+
+/* Pages livres : couverture, puis les boutons, puis le texte (mobile) */
+.book-hero .wrap { grid-template-areas: "cover text" "cover read" "cover buy"; grid-template-rows: auto auto auto; row-gap: 0; align-content: center; }
+.book-hero .hero-cover { grid-area: cover; align-self: center; }
+.book-hero .hero-text { grid-area: text; }
+.book-hero .hero-read { grid-area: read; margin-top: 1.75rem; }
+.book-hero .hero-buy { grid-area: buy; margin-top: 1rem; }
+@media (max-width: 760px) {
+  .book-hero { padding-top: 1.5rem; }
+  .book-hero .wrap { grid-template-columns: 1fr; grid-template-areas: "cover" "read" "buy" "text"; }
+  .book-hero .hero-read { margin-top: 1.25rem; }
+  .book-hero .hero-buy { margin-top: .75rem; }
+  .book-hero .hero-text { margin-top: 2.25rem; }
+}
+
+/* Accueil : deux boutons sous chaque couverture */
+.book2 .buy { justify-content: center; margin-top: .9rem; }
+.book2 .buy-lbl { flex-basis: 100%; text-align: center; margin: 0; font-size: .85rem; }
+.book2 .actions { margin-top: 0; }
+@media (max-width: 36rem) {
+  .vitrine .intro { margin-bottom: 1rem; }
+  .book2 h2 { margin-top: 1rem; }
+  .book2 .tag { margin-bottom: .75rem; }
+  .book2 .actions { gap: .55rem; }
+  .book2 .buy .btn { flex: 1 1 auto; min-height: 2.5rem; padding: .4rem .6rem; font-size: .9rem; }
+}
+.greek-link { font-size: .8rem; line-height: 1.5; margin-top: .3rem; }
+.greek-link a { font-weight: 700; color: var(--ink); }
+
+/* Fiche technique */
+.fiche { max-width: 40rem; }
+.fiche .sheet { margin-bottom: 1rem; }
+.fiche h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); margin-bottom: 1rem; }
+.lfi-page .fiche h2 { color: var(--brown); }
+.sheet .buy { margin-top: .2rem; }
+.sheet .buy .btn { min-height: 2.4rem; padding: .35rem 1rem; font-size: .95rem; }
+
+/* Page chapitre */
+.chap-hero { color: var(--paper); padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem); }
+.lfi-page .chap-hero { background: var(--brown); }
+.rn-page .chap-hero { background: var(--navy); }
+.chap-hero .run { font-size: .85rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e9e2d4; margin: 0 0 .6rem; }
+.lfi-page .chap-hero .run { color: var(--rose); }
+.rn-page .chap-hero .run { color: var(--sky); }
+.chap-hero h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3.1rem); line-height: 1.1; max-width: 44rem; }
+.chapitre { max-width: 42rem; margin-inline: auto; }
+.chapitre .rub { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .35rem; }
+.chapitre .b10 { background: var(--paper-deep); border-radius: 4px; padding: 1.1rem 1.3rem; margin-bottom: 2rem; }
+.chapitre .b10 p { margin: 0; font-weight: 600; font-size: 1.15rem; line-height: 1.5; }
+.chapitre .texte p { font-size: 1.12rem; line-height: 1.7; }
+.chapitre .texte a, .chapitre .nsb a, .liens-sources a { text-decoration-color: var(--red); }
+.rn-page .chapitre .texte a, .rn-page .chapitre .nsb a, .rn-page .liens-sources a { text-decoration-color: var(--blue); }
+.chapitre figure { margin: 0 0 2rem; }
+.chapitre figure img { mix-blend-mode: multiply; margin-inline: auto; }
+.chapitre .nsb { border: 1.5px solid var(--ink); padding: 1rem 1.2rem; margin: 2rem 0 1.75rem; font-size: 1rem; line-height: 1.55; }
+.chapitre .nsb p { margin: 0; }
+.chapitre .replique { border-left: 5px solid var(--ink); padding: .2rem 0 .2rem 1.1rem; }
+.lfi-page .chapitre .replique { border-left-color: var(--red); }
+.rn-page .chapitre .replique { border-left-color: var(--blue); }
+.chapitre .replique p { font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.35; margin: 0; }
+.liens-sources { margin-top: 2.25rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .95rem; color: var(--ink-soft); }
+.liens-sources h2 { font-family: var(--sans); font-size: .8rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .5rem; }
+.liens-sources ul { margin: 0; padding-left: 1.1rem; }
+.liens-sources li { margin-bottom: .35rem; }
+.chap-fin { max-width: 42rem; margin-inline: auto; }
+.chap-fin .actions { margin-bottom: 1rem; }
+.chap-fin .mention { font-size: .9rem; color: var(--ink-soft); margin-top: 1.25rem; }
+.lfi-page .chap-fin .btn.solid { background: var(--brown); }
+.rn-page .chap-fin .btn.solid { background: var(--navy); }
+.kit span a { display: inline; font-size: inherit; font-weight: 600; }
+@media (max-width: 36rem) {
+  .book2 .actions .btn { padding: .55rem .55rem; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .book-hero .buy-lbl, .chap-fin .buy-lbl, .sheet .buy-lbl { flex-basis: 100%; margin: 0; }
+}
+.chap-hero .wrap > * { max-width: 42rem; margin-inline: auto; }
